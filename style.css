@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem 1rem; background: #fff3ec; color: #25243d; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 720px; margin: auto; background: #fff; border-top: 8px solid #f15b5d; border-radius: 14px; box-shadow: 0 12px 32px rgba(80, 45, 65, .12); padding: clamp(1.25rem, 5vw, 2.5rem); }
+h1 { margin-top: 0; color: #27244a; font: 700 2rem Georgia, serif; letter-spacing: -.02em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.25rem; }
+.wide { grid-column: 1 / -1; }
+label { display: block; color: #4b4165; font-weight: 600; }
+input:not([type=checkbox]), select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .68rem .75rem; border: 1px solid #d7c6d4; border-radius: 8px; font: inherit; background: #fffdfc; color: #25243d; transition: border-color .15s, box-shadow .15s; }
+input:not([type=checkbox]):focus, select:focus, textarea:focus { border-color: #f15b5d; box-shadow: 0 0 0 3px rgba(241, 91, 93, .16); outline: 0; }
+:focus-visible { outline: 3px solid #f2a65a; outline-offset: 2px; }
+.invalid input, .invalid select, .invalid textarea { border-color: #c84c4c; }
+small, #formError { display: block; min-height: 1.4em; color: #b33e3e; font-weight: 400; }
+button { padding: .72rem 1.4rem; border: 2px solid #f15b5d; border-radius: 8px; background: #f15b5d; color: #fff; font: 600 1rem inherit; font-family: inherit; cursor: pointer; transition: background .15s, transform .15s; }
+button:hover { background: #d94758; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .6; }
+button.secondary { background: #fff; color: #d94758; }
+button.secondary:hover { background: #fff3ec; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; }
+th, td { padding: .65rem; border: 1px solid #ead8df; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { width: 35%; background: #fff0e8; color: #4b4165; }
+td { white-space: pre-line; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+@media print { body { background: #fff; padding: 0; } .actions, h1 { display: none; } }

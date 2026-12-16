@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Course registration</h1>
+
+  <form id="regForm" action="submit.php" method="post" novalidate>
+    <p>All fields are required.</p>
+    <div class="grid">
+      <label>Full name <input name="name" maxlength="60" autocomplete="name"><small></small></label>
+      <label>Email <input type="email" name="email" maxlength="100" autocomplete="email"><small></small></label>
+      <label>Mobile number <input type="tel" name="phone" maxlength="15" autocomplete="tel"><small></small></label>
+      <label>Date of birth <input type="date" name="dob"><small></small></label>
+      <label>Gender
+        <select name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select><small></small>
+      </label>
+      <label>Course
+        <select name="course"><option value="">Select</option><option>Web Development</option><option>Data Science</option><option>Cloud Computing</option><option>Cyber Security</option></select><small></small>
+      </label>
+      <label class="wide">Highest qualification <input name="qualification" maxlength="80"><small></small></label>
+      <label class="wide">Address <textarea name="address" rows="3" maxlength="250"></textarea><small></small></label>
+      <label class="wide check"><span><input type="checkbox" name="consent" value="yes"> I confirm these details are correct.</span><small></small></label>
+    </div>
+    <p id="formError" role="alert"></p>
+    <button type="submit">Submit application</button>
+  </form>
+
+  <section id="result" tabindex="-1" hidden>
+    <h2>Application received</h2>
+    <p>Reference <strong id="ref"></strong>, submitted <span id="time"></span></p>
+    <table><tbody id="details"></tbody></table>
+    <div class="actions">
+      <button type="button" id="print">Print application</button>
+      <button type="button" id="again" class="secondary">New application</button>
+    </div>
+  </section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
